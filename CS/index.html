@@ -71,6 +71,8 @@ function _loadTracking() {
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
+  /* le sezioni raggiunte da un link partono sotto la barra in alto, con il titolo ben visibile */
+  #guida, #prenota { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 1.2rem); }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
   body {
@@ -297,9 +299,15 @@ function _loadTracking() {
   .gform button[disabled] { opacity: .6; cursor: default; }
   .gmsg { font-size: .95rem; min-height: 1.5em; }
   .gmsg.err { color: #E7A596; }
-  .gdone { border-top: 4px solid var(--amber); background: var(--ink-3); padding: 1.4rem 1.4rem 1.5rem; max-width: 34rem; margin-top: 1.8rem; }
-  .gdone h3 { margin-bottom: .5rem; }
-  .gdone p { color: var(--txt-d2); }
+  .gdone { border-top: 6px solid var(--amber); background: var(--paper); color: var(--ink); padding: 1.6rem 1.5rem 1.7rem; max-width: 34rem; margin-top: 1.8rem; display: grid; grid-template-columns: auto 1fr; gap: .4rem 1.1rem; align-items: start; scroll-margin-top: 6rem; outline: none; }
+  .gdone .ok { width: 3rem; height: 3rem; border-radius: 50%; background: var(--amber); color: var(--ink); display: grid; place-items: center; font-size: 1.6rem; font-weight: 800; line-height: 1; }
+  .gdone h3 { font-size: 1.5rem; margin-bottom: .3rem; }
+  .gdone p { color: var(--txt-l2); font-size: 1.02rem; }
+  .gdone p b { color: var(--ink); word-break: break-all; }
+  .gdone .nota { grid-column: 1 / -1; font-size: .92rem; border-top: 1px dashed var(--line-l); padding-top: .8rem; margin-top: .6rem; }
+  .gdone { animation: gdone-in .4s cubic-bezier(.23,1,.32,1); }
+  @keyframes gdone-in { from { opacity: 0; transform: translateY(14px); } }
+  @media (prefers-reduced-motion: reduce) { .gdone { animation: none; } }
   .r-foot a { color: inherit; text-decoration: underline; }
 
   /* ── Cookie ───────────────────────────────── */
@@ -509,7 +517,6 @@ function _loadTracking() {
         <p class="muted">Se al tavolo ci sono solo vino e bibite, un drink d'apertura o di chiusura pasto, che potrebbe alzare lo scontrino medio, resta un'occasione mancata.</p>
       </div>
     </div>
-    <div class="cta-row"><a class="btn" data-cta="problema" href="https://calendly.com/danielsportelli/pre-attivazione-cocktail-system" target="_blank" rel="noopener">Prenota la call conoscitiva</a></div>
   </div>
 </section>
 
@@ -602,7 +609,6 @@ function _loadTracking() {
       <div><h3>Gestionale per il drink cost</h3><p>Una piattaforma online per calcolare costo e margine di ogni drink.</p></div>
       <div><h3>Supporto da remoto per 30 giorni</h3><p>Via WhatsApp o email, per dubbi e chiarimenti dopo la formazione.</p></div>
     </div>
-    <div class="cta-row"><a class="btn" data-cta="pacchetto" href="https://calendly.com/danielsportelli/pre-attivazione-cocktail-system" target="_blank" rel="noopener">Prenota la call conoscitiva</a></div>
   </div>
 </section>
 
@@ -618,7 +624,6 @@ function _loadTracking() {
       <img src="../immagini/CS/cocktail-system-manager.webp" alt="Anteprima del Cocktail System Manager: elenco di sei cocktail con costo, drink cost e indicazione se il margine è in target, basso o alto." width="1875" height="1292" loading="lazy">
       <figcaption>Anteprima del Cocktail System Manager, con dati dimostrativi. È una sola schermata: il gestionale comprende anche le sezioni Prodotti, Drink List, Giacenze e Report.</figcaption>
     </figure>
-    <div class="cta-row"><a class="btn" data-cta="gestionale" href="https://calendly.com/danielsportelli/pre-attivazione-cocktail-system" target="_blank" rel="noopener">Prenota la call conoscitiva</a></div>
   </div>
 </section>
 
@@ -735,7 +740,7 @@ function _loadTracking() {
         <input type="email" id="g-email" name="email" autocomplete="email" inputmode="email" placeholder="nome@struttura.it" required>
       </div>
       <div class="hp" aria-hidden="true"><label>Sito <input type="text" id="g-sito" name="sito" tabindex="-1" autocomplete="off"></label></div>
-      <label class="chk"><input type="checkbox" id="g-consenso" required><span>Voglio ricevere via email la mini guida. Ho letto la<a href="../privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+      <label class="chk"><input type="checkbox" id="g-consenso" required><span>Voglio ricevere via email la mini guida. Ho letto la <a href="../privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
       <label class="chk"><input type="checkbox" id="g-marketing"><span>Facoltativo: acconsento a ricevere altre email su Cocktail System. Potete disiscrivervi quando volete.</span></label>
       <button class="btn" type="submit" id="g-invia">Ricevi la mini guida</button>
       <div class="gmsg" id="g-msg" role="status" aria-live="polite"></div>
@@ -892,8 +897,11 @@ function _loadTracking() {
         } catch (x) {}
         var fine = document.createElement('div');
         fine.className = 'gdone';
-        fine.innerHTML = '<h3>Controllate la posta.</h3><p>Vi ho inviato la mini guida. Se non la vedete entro un minuto, guardate anche nella cartella dello spam.</p>';
+        fine.setAttribute('role', 'status'); fine.setAttribute('tabindex', '-1');
+        fine.innerHTML = '<div class="ok" aria-hidden="true">&#10003;</div><div><h3>Fatto: controllate la posta.</h3><p>Vi ho inviato la mini guida a <b></b>.</p></div><p class="nota">Se non la vedete entro un minuto, guardate anche nella cartella dello spam.</p><a class="btn" href="guida-q7k3m9x2/" style="grid-column:1/-1;text-align:center">Leggete subito la guida</a>';
+        fine.querySelector('b').textContent = email;
         fg.replaceWith(fine);
+        try { fine.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); fine.focus({ preventScroll: true }); } catch (x) {}
       })
       .catch(function () { btn.disabled = false; errore('Non siamo riusciti a inviare l\'email. Riprovate tra poco o scrivete a info@danielsportelli.it.'); });
   });

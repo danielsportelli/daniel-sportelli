@@ -12,6 +12,8 @@ const MAX_ORA_PER_IP = 3, MAX_GIORNO = 60;
 const MITTENTE = { name: 'Daniel Sportelli', email: 'info@danielsportelli.it' };
 const NOTIFICA_A = 'info@danielsportelli.it';
 const PDF_URL = 'https://danielsportelli.it/CS/guida-cocktail-system-q7k3m9x2.pdf';
+// Versione web della guida: si legge bene da telefono e da computer (e' il link principale; il PDF resta per stampare).
+const GUIDA_WEB = 'https://danielsportelli.it/CS/guida-q7k3m9x2/';
 const CALL_URL = 'https://calendly.com/danielsportelli/pre-attivazione-cocktail-system?utm_source=email-guida';
 const INVIO_ATTIVO = true;
 
@@ -35,15 +37,16 @@ function emailHtml(d) {
     + '<table role="presentation" style="width:100%;border-collapse:collapse;margin-top:12px;"><tr><td style="font-weight:600;font-size:14px;">Totale in 12 mesi</td><td style="text-align:right;font-weight:800;font-size:28px;">' + euro(d.anno) + '</td></tr></table>'
     + '<div style="font-size:12px;color:#55524A;text-align:center;margin-top:14px;">Stima sul fatturato, non sul margine.<br>È uno scenario, non una promessa di risultato.</div>'
     + '</td></tr></table>'
-    + '<p>Nella guida, che trovate in allegato, spiego come calcolare il potenziale della vostra struttura, perché assumere un bartender non è la strada giusta con questi volumi e cosa serve per partire.</p>'
-    + '<p><a href="' + PDF_URL + '" style="color:#8F6016;">Se non vedete l\'allegato, scaricate la guida da qui.</a></p>'
+    + '<p>Nella guida spiego come calcolare il potenziale della vostra struttura, perché assumere un bartender non è la strada giusta con questi volumi e cosa serve per partire.</p>'
+    + '<p style="margin:22px 0;"><a href="' + GUIDA_WEB + '" style="display:inline-block;background:#C58A2A;color:#1F1F1F;font-weight:700;font-size:17px;text-decoration:none;padding:15px 26px;">Leggete la guida</a></p>'
+    + '<p style="font-size:14px;color:#55524A;">Si legge bene dal telefono. In allegato c\'è anche il PDF, se preferite stamparla: <a href="' + PDF_URL + '" style="color:#8F6016;">scaricatelo qui</a>.</p>'
     + '<p>Se la vostra struttura è nel profilo giusto, il passo successivo è una call conoscitiva di 30 minuti, senza impegno: <a href="' + CALL_URL + '" style="color:#8F6016;">prenotate qui</a>.</p>'
     + '<p style="margin-top:24px;">Daniel Sportelli<br><a href="mailto:info@danielsportelli.it" style="color:#1F1F1F;">info@danielsportelli.it</a></p>'
     + '</div>';
 }
 function emailTesto(d) {
   return 'Grazie per l\'interesse. Ecco la mini guida e, qui sotto, lo scontrino con i numeri che avete inserito.\n\nCocktail al giorno: ' + d.cocktail + '\nGiorni al mese: ' + d.giorni + '\nPrezzo medio: ' + euro(d.prezzo) + '\nAl mese: ' + euro(d.mese) + '\nTotale in 12 mesi: ' + euro(d.anno)
-    + '\n\nStima sul fatturato, non sul margine. È uno scenario, non una promessa di risultato.\n\nLa guida è in allegato. Se non la vedete, scaricatela qui: ' + PDF_URL
+    + '\n\nStima sul fatturato, non sul margine. È uno scenario, non una promessa di risultato.\n\nLeggete la guida (si legge bene dal telefono): ' + GUIDA_WEB + '\nIn allegato c\'è anche il PDF, se preferite stamparla: ' + PDF_URL
     + '\n\nPer prenotare la call conoscitiva di 30 minuti: ' + CALL_URL + '\n\nDaniel Sportelli\ninfo@danielsportelli.it';
 }
 
