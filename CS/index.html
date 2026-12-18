@@ -899,7 +899,7 @@ function _loadTracking() {
         var fine = document.createElement('div');
         fine.className = 'gdone';
         fine.setAttribute('role', 'status'); fine.setAttribute('tabindex', '-1');
-        fine.innerHTML = '<div class="ok" aria-hidden="true">&#10003;</div><div><h3>Fatto: controllate la posta.</h3><p>Vi ho inviato la mini guida a questo indirizzo:</p></div><p class="email"><b></b></p><p class="nota">Se non la vedete entro un minuto, guardate anche nella cartella dello spam.</p><a class="btn" href="guida-q7k3m9x2/" style="grid-column:1/-1;text-align:center">Leggete subito la guida</a>';
+        fine.innerHTML = '<div class="ok" aria-hidden="true">&#10003;</div><div><h3>Fatto: controllate la posta.</h3><p>Vi ho inviato la mini guida a questo indirizzo:</p></div><p class="email"><b></b></p><p class="nota">Se non la vedete entro un minuto, guardate anche nella cartella dello spam.</p><a class="btn" href="guida.html" style="grid-column:1/-1;text-align:center">Leggete subito la guida</a>';
         fine.querySelector('.email b').textContent = email;
         fg.replaceWith(fine);
         try { fine.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); fine.focus({ preventScroll: true }); } catch (x) {}

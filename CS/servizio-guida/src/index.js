@@ -11,9 +11,8 @@ const MAX_ORA_PER_IP = 3, MAX_GIORNO = 60;
 // Mittente: Daniel Sportelli <info@danielsportelli.it> (dominio autenticato su Brevo). Non usare mai indirizzi di Cocktail Legend: sono progetti separati.
 const MITTENTE = { name: 'Daniel Sportelli', email: 'info@danielsportelli.it' };
 const NOTIFICA_A = 'info@danielsportelli.it';
-const PDF_URL = 'https://danielsportelli.it/CS/guida-cocktail-system-q7k3m9x2.pdf';
-// Versione web della guida: si legge bene da telefono e da computer (e' il link principale; il PDF resta per stampare).
-const GUIDA_WEB = 'https://danielsportelli.it/CS/guida-q7k3m9x2/';
+// Guida: pagina web che si legge bene da telefono e da computer (nessun PDF).
+const GUIDA_WEB = 'https://danielsportelli.it/CS/guida.html';
 const CALL_URL = 'https://calendly.com/danielsportelli/pre-attivazione-cocktail-system?utm_source=email-guida';
 const INVIO_ATTIVO = true;
 
@@ -39,7 +38,7 @@ function emailHtml(d) {
     + '</td></tr></table>'
     + '<p>Nella guida spiego come calcolare il potenziale della vostra struttura, perché assumere un bartender non è la strada giusta con questi volumi e cosa serve per partire.</p>'
     + '<p style="margin:22px 0;"><a href="' + GUIDA_WEB + '" style="display:inline-block;background:#C58A2A;color:#1F1F1F;font-weight:700;font-size:17px;text-decoration:none;padding:15px 26px;">Leggete la guida</a></p>'
-    + '<p style="font-size:14px;color:#55524A;">Si legge bene dal telefono. In allegato c\'è anche il PDF, se preferite stamparla: <a href="' + PDF_URL + '" style="color:#8F6016;">scaricatelo qui</a>.</p>'
+    + '<p style="font-size:14px;color:#55524A;">Si legge bene dal telefono e dal computer.</p>'
     + '<p>Se la vostra struttura è nel profilo giusto, il passo successivo è una call conoscitiva di 30 minuti, senza impegno: <a href="' + CALL_URL + '" style="color:#8F6016;">prenotate qui</a>.</p>'
     + '<p style="margin-top:24px;">Daniel Sportelli<br><a href="mailto:info@danielsportelli.it" style="color:#1F1F1F;">info@danielsportelli.it</a></p>'
     + '</div>';
@@ -86,7 +85,7 @@ export default {
     // 1) email al visitatore: se fallisce, la pagina lo deve sapere
     try {
       await brevoMail(env, { sender: MITTENTE, replyTo: MITTENTE, to: [{ email }], subject: 'La vostra mini guida: il fatturato che manca',
-        htmlContent: emailHtml(d), textContent: emailTesto(d), attachment: [{ url: PDF_URL, name: 'Il-fatturato-che-manca.pdf' }] });
+        htmlContent: emailHtml(d), textContent: emailTesto(d) });
     } catch (e) { console.error(String(e)); return risposta({ ok: false }, 502, origin); }
 
     // 2) il resto non blocca mai la risposta: avviso a Daniel, riga nel foglio, lista Brevo (solo con consenso)
