@@ -45,7 +45,7 @@ function emailHtml(d) {
 }
 function emailTesto(d) {
   return 'Grazie per l\'interesse. Ecco la mini guida e, qui sotto, lo scontrino con i numeri che avete inserito.\n\nCocktail al giorno: ' + d.cocktail + '\nGiorni al mese: ' + d.giorni + '\nPrezzo medio: ' + euro(d.prezzo) + '\nAl mese: ' + euro(d.mese) + '\nTotale in 12 mesi: ' + euro(d.anno)
-    + '\n\nStima sul fatturato, non sul margine. È uno scenario, non una promessa di risultato.\n\nLeggete la guida (si legge bene dal telefono): ' + GUIDA_WEB + '\nIn allegato c\'è anche il PDF, se preferite stamparla: ' + PDF_URL
+    + '\n\nStima sul fatturato, non sul margine. È uno scenario, non una promessa di risultato.\n\nLeggete la guida (si legge bene dal telefono): ' + GUIDA_WEB
     + '\n\nPer prenotare la call conoscitiva di 30 minuti: ' + CALL_URL + '\n\nDaniel Sportelli\ninfo@danielsportelli.it';
 }
 
