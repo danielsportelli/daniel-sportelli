@@ -4,9 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Cocktail System | Daniel Sportelli</title>
+<link rel="canonical" href="https://danielsportelli.it/CS/">
 <meta name="description" content="Formate 3 camerieri già in organico e attivate un'offerta cocktail nel vostro hotel o ristorante, senza assumere un bartender. Prenotate la call conoscitiva da 30 minuti.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://danielsportelli.it/CS/">
+
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://danielsportelli.it/CS/">
@@ -324,6 +325,94 @@ function _loadTracking() {
   footer a:hover, footer .cookie-prefs-link:hover { color: var(--txt-d2); }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; }
 </style>
+<style id="scena-cs">
+/* gerarchia colori: antracite e carta a ritmo (apertura D, problema L, passaggi D, formazione L, bartender D, comprende L, gestionale D, per chi e'/prezzo L, chi sono D, FAQ L), ambra solo per azione e cifra chiave, un grigio caldo per il resto */
+.on-light{background:var(--paper)}
+.on-dark,.scena{background:var(--ink)}
+.on-dark{--tono:#8D8A83}.on-light{--tono:#7A766C}.scena{--tono:#8D8A83}
+.on-light + .on-light,.on-dark + .on-dark,.on-dark + .scena{border-top:1px solid var(--line-d)}
+.on-light + .on-light{border-top-color:var(--line-l)}
+.ticks li::before{background:var(--tono)}
+.note{border-left-color:var(--tono)}
+.faq summary::after{color:var(--tono)}
+.cta-pair .btn-ghost:hover{border-color:currentColor;background:rgba(127,127,127,.15)}
+.ic .d{stroke:#BDB9AF}.ic .pt,.ic .pt2{fill:#BDB9AF}
+.scena{--acc:var(--amber);--sopra:#1F1F1F;--ease-out:cubic-bezier(.23,1,.32,1);color:var(--txt-d);padding:0}
+.scena h2{color:#fff}
+.scena .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.5rem,5vw,5rem);align-items:center;padding-block:clamp(3rem,6vw,5rem)}
+.fasi{list-style:none;margin:2rem 0 0;padding:0}
+.fasi li{padding:1rem 0;border-top:1px solid var(--line-d)}
+.fasi strong{display:block;font-family:Manrope,Poppins,sans-serif;font-weight:800;font-size:1.35rem;line-height:1.15;color:#fff}
+.fasi p{margin-top:.4rem;color:var(--txt-d2);max-width:42ch}
+.scena-svg{width:100%;height:auto;max-height:80svh;margin-inline:auto;overflow:visible;display:block}
+.vetro{fill:rgba(255,255,255,.04);stroke:#f5f3ef;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+#liquido{fill:var(--amber);opacity:.92}
+.ic{opacity:0}
+.ic .d{fill:none;stroke:var(--amber-l);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.ic text{fill:#fff;stroke:none;font:700 17px Manrope,Poppins,sans-serif}
+.ic text.c{text-anchor:middle;font-size:15px}
+.ic .pt,.ic .pt2{fill:var(--amber-l);opacity:0}
+#agrume{opacity:0}
+#agrume circle,#agrume path{fill:rgba(226,131,43,.35);stroke:#e2832b;stroke-width:3}
+#agrume .int{fill:rgba(255,200,120,.25);stroke-width:2}
+.scint{opacity:0}.scint path{fill:#fff}
+.scena:not(.on) .ic{opacity:0}
+.scena.on{height:640vh}
+.on .pin{position:sticky;top:calc(66px + env(safe-area-inset-top,0px));height:calc(100svh - 66px - env(safe-area-inset-top,0px));overflow:hidden}
+.on .wrap{height:100%;padding-block:1.5rem;grid-template-rows:minmax(0,1fr)}
+.on .tela{height:100%;min-height:0;display:flex;align-items:center}
+.on .scena-svg{height:100%;width:100%}
+.punti button:not(.qui){background:var(--ink)!important}
+@media (max-width:860px){
+  .scena .wrap{grid-template-columns:1fr}
+  .on .pin{height:calc(100svh - 66px - env(safe-area-inset-top,0px))}
+  .on .wrap{padding-block:1rem}
+}
+</style>
+<style id="passi">
+.punti,.ora,.invito{display:none}
+.on .tacche{display:none}
+.on .racconto h2{font-size:clamp(2rem,3.4vw,3rem)}
+.on .intro{display:none}
+.on .fasi{display:block;margin-top:1.6rem}
+.on .fasi li,.on .fasi li.qui{opacity:1;transform:none;position:relative;padding:.55rem 0 .55rem 1.4rem;border:0;cursor:pointer;transition:none}
+.on .fasi li::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--acc),var(--acc)) 0 0/100% calc(var(--q,0)*100%) no-repeat rgba(255,255,255,.16)}
+.on .fasi strong{font-size:1.35rem;line-height:1.15;color:rgba(255,255,255,.45);transition:color .25s ease,font-size .25s var(--ease-out)}
+.on .fasi strong::before{content:none}
+.on .fasi li.fatto strong{color:rgba(255,255,255,.7)}
+.on .fasi li.qui strong{color:#fff;font-size:clamp(2rem,3.2vw,2.8rem)}
+.on .fasi p{display:grid;margin:0;max-height:0;overflow:hidden;opacity:0;transition:max-height .35s var(--ease-out),opacity .25s ease,margin .35s var(--ease-out)}
+.on .fasi li.qui p{max-height:8rem;opacity:1;margin-top:.5rem}
+.on .tela{flex-direction:column;justify-content:center;gap:1rem}
+.on .scena-svg{flex:1 1 0;min-height:0}
+.on .ora{display:block;font-size:1.05rem;color:rgba(255,255,255,.75);text-align:center}
+.on .ora b{display:inline-block;margin-right:.6rem;padding:.35rem .75rem;background:var(--acc);color:var(--sopra);border-radius:2px}
+.on .invito{display:block;margin-top:1rem;font-size:.95rem;color:rgba(255,255,255,.6);transition:opacity .25s ease}
+.on.avviata .invito{opacity:0}
+.cambio .scena-svg{animation:cambio .45s var(--ease-out)}
+.cambio .ora b{animation:scatta .45s var(--ease-out)}
+@keyframes cambio{from{opacity:.15;transform:scale(.93)}}
+@keyframes scatta{from{opacity:0;transform:translateY(10px)}}
+@media (max-width:860px){
+  .on .wrap{grid-template-rows:auto minmax(0,1fr)}
+  .on .tela{order:0}
+  .on .racconto h2{font-size:1.5rem}
+  .on .punti{display:flex;justify-content:space-between;position:relative;margin-top:.8rem}
+  .punti::before{content:"";position:absolute;left:1rem;right:1rem;top:50%;height:2px;background:rgba(255,255,255,.18)}
+  .punti button{position:relative;width:2.1rem;height:2.1rem;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:#14202f;color:rgba(255,255,255,.6);font:700 .95rem/1 system-ui,sans-serif;transition:transform .25s var(--ease-out),background .25s ease}
+  .punti button.fatto{border-color:var(--acc);color:#fff}
+  .punti button.qui{background:var(--acc);border-color:var(--acc);color:var(--sopra);transform:scale(1.25)}
+  .on .fasi{display:grid;margin-top:.8rem}
+  .on .fasi li,.on .fasi li.qui{grid-area:1/1;padding:0;opacity:0}
+  .on .fasi li.qui{opacity:1;transition:opacity .25s ease .1s}
+  .on .fasi li::before{display:none}
+  .on .fasi li.qui strong{font-size:1.9rem}
+  .on .fasi p{font-size:1rem;line-height:1.4}
+  .on .ora{display:none}
+  .on .invito{margin-top:.3rem;text-align:center}
+}
+@media (max-height:700px) and (min-width:861px){.on .fasi li{padding-block:.35rem}.on .fasi strong{font-size:1.15rem}}
+</style>
 </head>
 <body>
 
@@ -425,7 +514,40 @@ function _loadTracking() {
 </section>
 
 <!-- LA SOLUZIONE -->
-<section class="on-dark2">
+<section class="scena" id="passaggi" aria-labelledby="t-passaggi">
+  <div class="pin">
+    <div class="wrap">
+      <div class="racconto">
+        <h2 id="t-passaggi">Come si svolge, in 6 passaggi.</h2>
+        <p class="intro muted">Dalla prima telefonata al supporto dopo la formazione.</p>
+        <ol class="fasi"><li><strong>Call conoscitiva</strong><p>30 minuti per capire la vostra struttura e verificare insieme se il servizio è adatto. Vi chiamo io.</p></li><li><strong>Preventivo</strong><p>Dopo la call vi mando il preventivo, in linea con il prezzo indicato in pagina. Si prosegue solo se siete d'accordo.</p></li><li><strong>Sopralluogo</strong><p>Verifichiamo gli spazi di lavoro e le attrezzature, e vi presentiamo il gestionale.</p></li><li><strong>Attrezzature e prodotti</strong><p>Vi indichiamo cosa acquistare e, se serve, un fornitore di zona.</p></li><li><strong>Formazione</strong><p>Una giornata pratica da 6 ore con i 3 camerieri. A voi restano ricettario, dispensa e gestionale.</p></li><li><strong>Supporto</strong><p>Per 30 giorni restiamo disponibili da remoto per dubbi e chiarimenti.</p></li></ol>
+      </div>
+      <div class="tela"><svg class="scena-svg" viewBox="0 0 500 460" aria-hidden="true">
+<defs><clipPath id="calice"><path d="M162 245 H338 C338 300 298 334 250 338 C202 334 162 300 162 245 Z"/></clipPath></defs>
+<g class="ic" id="g1"><path class="d" pathLength="1" d="M150 48 h120 a14 14 0 0 1 14 14 v36 a14 14 0 0 1 -14 14 h-76 l-24 18 v-18 h-20 a14 14 0 0 1 -14 -14 v-36 a14 14 0 0 1 14 -14 Z"/><path class="d" pathLength="1" d="M230 122 h100 a14 14 0 0 1 14 14 v20 a14 14 0 0 1 -14 14 h-8 v14 l-20 -14 h-72 a14 14 0 0 1 -14 -14 v-20 a14 14 0 0 1 14 -14 Z"/>
+  <text x="212" y="86">30 min</text><circle class="pt2" cx="258" cy="147" r="4"/><circle class="pt2" cx="280" cy="147" r="4"/><circle class="pt2" cx="302" cy="147" r="4"/></g>
+<g class="ic" id="g2"><path class="d" pathLength="1" d="M205 34 h66 l30 30 v120 h-96 Z"/><path class="d" pathLength="1" d="M271 34 v30 h30"/><path class="d" pathLength="1" d="M222 92 h62 M222 110 h62 M222 128 h38"/>
+  <circle class="d" pathLength="1" cx="276" cy="156" r="15"/><path class="d" pathLength="1" d="M268 156 l6 6 l11 -13"/></g>
+<g class="ic" id="g3"><path class="d" pathLength="1" d="M160 46 h180 v118 h-180 Z"/><path class="d" pathLength="1" d="M190 66 h120 v22 h-120 Z"/>
+  <circle class="d" pathLength="1" cx="200" cy="112" r="5"/><circle class="d" pathLength="1" cx="225" cy="112" r="5"/><circle class="d" pathLength="1" cx="250" cy="112" r="5"/><circle class="d" pathLength="1" cx="275" cy="112" r="5"/><circle class="d" pathLength="1" cx="300" cy="112" r="5"/>
+  <path class="d" pathLength="1" d="M160 182 h180 M160 174 v16 M340 174 v16"/><path class="d" pathLength="1" d="M160 164 v-24 a24 24 0 0 1 24 24"/></g>
+<g class="ic" id="g4"><path class="d" pathLength="1" d="M168 82 h44 l-7 86 h-30 Z"/><path class="d" pathLength="1" d="M176 82 v-16 h28 v16"/><path class="d" pathLength="1" d="M184 66 v-10 h12 v10"/>
+  <path class="d" pathLength="1" d="M232 76 h36 l-12 40 l12 46 h-36 l12 -46 Z"/><path class="d" pathLength="1" d="M300 168 V114 q0 -16 10 -28 V54 h20 v32 q10 12 10 28 V168 Z"/><path class="d" pathLength="1" d="M310 66 h20"/></g>
+<g class="ic" id="g5"><circle class="d" pathLength="1" cx="250" cy="62" r="28"/><text x="250" y="68" class="c">6 ore</text><circle class="d" pathLength="1" cx="175" cy="120" r="11"/><path class="d" pathLength="1" d="M153 176 v-8 a22 22 0 0 1 44 0 v8"/><circle class="d" pathLength="1" cx="250" cy="120" r="11"/><path class="d" pathLength="1" d="M228 176 v-8 a22 22 0 0 1 44 0 v8"/><circle class="d" pathLength="1" cx="325" cy="120" r="11"/><path class="d" pathLength="1" d="M303 176 v-8 a22 22 0 0 1 44 0 v8"/></g>
+<g class="ic" id="g6"><path class="d" pathLength="1" d="M190 40 h120 a12 12 0 0 1 12 12 v26 a12 12 0 0 1 -12 12 h-70 l-18 14 v-14 h-32 a12 12 0 0 1 -12 -12 v-26 a12 12 0 0 1 12 -12 Z"/><path class="d" pathLength="1" d="M198 60 h72 M198 74 h44"/><circle class="pt" cx="187.0" cy="122" r="4"/><circle class="pt" cx="201.5" cy="122" r="4"/><circle class="pt" cx="216.0" cy="122" r="4"/><circle class="pt" cx="230.5" cy="122" r="4"/><circle class="pt" cx="245.0" cy="122" r="4"/><circle class="pt" cx="259.5" cy="122" r="4"/><circle class="pt" cx="274.0" cy="122" r="4"/><circle class="pt" cx="288.5" cy="122" r="4"/><circle class="pt" cx="303.0" cy="122" r="4"/><circle class="pt" cx="317.5" cy="122" r="4"/><circle class="pt" cx="187.0" cy="140" r="4"/><circle class="pt" cx="201.5" cy="140" r="4"/><circle class="pt" cx="216.0" cy="140" r="4"/><circle class="pt" cx="230.5" cy="140" r="4"/><circle class="pt" cx="245.0" cy="140" r="4"/><circle class="pt" cx="259.5" cy="140" r="4"/><circle class="pt" cx="274.0" cy="140" r="4"/><circle class="pt" cx="288.5" cy="140" r="4"/><circle class="pt" cx="303.0" cy="140" r="4"/><circle class="pt" cx="317.5" cy="140" r="4"/><circle class="pt" cx="187.0" cy="158" r="4"/><circle class="pt" cx="201.5" cy="158" r="4"/><circle class="pt" cx="216.0" cy="158" r="4"/><circle class="pt" cx="230.5" cy="158" r="4"/><circle class="pt" cx="245.0" cy="158" r="4"/><circle class="pt" cx="259.5" cy="158" r="4"/><circle class="pt" cx="274.0" cy="158" r="4"/><circle class="pt" cx="288.5" cy="158" r="4"/><circle class="pt" cx="303.0" cy="158" r="4"/><circle class="pt" cx="317.5" cy="158" r="4"/><text x="250" y="196" class="c">30 giorni</text></g>
+<path class="vetro" d="M162 245 H338 C338 300 298 334 250 338 C202 334 162 300 162 245 Z"/>
+<g clip-path="url(#calice)"><path id="liquido" d="M0 0"/></g>
+<path class="vetro" d="M250 338 V420 M196 432 H304 M204 432 Q250 412 296 432"/>
+<g id="agrume"><circle cx="0" cy="0" r="24"/><circle cx="0" cy="0" r="17" class="int"/><path d="M0 -17 V17 M-17 0 H17 M-12 -12 L12 12 M12 -12 L-12 12" class="int"/></g>
+<g id="s1" class="scint"><path d="M0 -12 Q0 0 12 0 Q0 0 0 12 Q0 0 -12 0 Q0 0 0 -12Z"/></g>
+<g id="s2" class="scint"><path d="M0 -12 Q0 0 12 0 Q0 0 0 12 Q0 0 -12 0 Q0 0 0 -12Z"/></g>
+<g id="s3" class="scint"><path d="M0 -12 Q0 0 12 0 Q0 0 0 12 Q0 0 -12 0 Q0 0 0 -12Z"/></g>
+</svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="on-light">
   <div class="wrap">
     <div class="prose">
       <h2>Tre camerieri che già avete, formati in una giornata.</h2>
@@ -501,23 +623,10 @@ function _loadTracking() {
 </section>
 
 <!-- COME SI SVOLGE -->
-<section class="on-light">
-  <div class="wrap">
-    <h2>Come si svolge, in 6 passaggi.</h2>
-    <p class="muted prose">Dalla prima telefonata al supporto dopo la formazione.</p>
-    <ol class="steps">
-      <li><span class="num">1</span><h3>Call conoscitiva</h3><p>30 minuti per capire la vostra struttura e verificare insieme se il servizio è adatto. Vi chiamo io.</p></li>
-      <li><span class="num">2</span><h3>Preventivo</h3><p>Dopo la call vi mando il preventivo, in linea con il prezzo indicato in pagina. Si prosegue solo se siete d'accordo.</p></li>
-      <li><span class="num">3</span><h3>Sopralluogo</h3><p>Verifichiamo gli spazi di lavoro e le attrezzature, e vi presentiamo il gestionale.</p></li>
-      <li><span class="num">4</span><h3>Attrezzature e prodotti</h3><p>Vi indichiamo cosa acquistare e, se serve, un fornitore di zona.</p></li>
-      <li><span class="num">5</span><h3>Formazione</h3><p>Una giornata pratica da 6 ore con i 3 camerieri. A voi restano ricettario, dispensa e gestionale.</p></li>
-      <li><span class="num">6</span><h3>Supporto</h3><p>Per 30 giorni restiamo disponibili da remoto per dubbi e chiarimenti.</p></li>
-    </ol>
-  </div>
-</section>
+
 
 <!-- PER CHI È / PER CHI NO -->
-<section class="on-dark2">
+<section class="on-light">
   <div class="wrap">
     <h2>Per chi è, e per chi no.</h2>
     <p class="muted prose">Il metodo è lo stesso. Cambiano i requisiti.</p>
@@ -585,7 +694,7 @@ function _loadTracking() {
 </section>
 
 <!-- FAQ -->
-<section class="on-dark2">
+<section class="on-light">
   <div class="wrap">
     <h2>Domande frequenti.</h2>
     <div class="faq">
@@ -912,6 +1021,99 @@ function _loadTracking() {
 
   renderQuestion('tipo');
   document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+<script id="scena-cs-js">
+/* Ogni fase dipende solo da quanto si e' scesi: avanti e indietro. Senza JavaScript o con "riduci movimento" restano bicchiere pieno ed elenco */
+(function(){
+  var s=document.querySelector('.scena');
+  if(!s)return;
+  function $(i){return document.getElementById(i)}
+  function c(x){return x<0?0:x>1?1:x}
+  function e(x){x=c(x);return x*x*(3-2*x)}
+  var F=6,ic=[],i;
+  for(i=0;i<F;i++)ic.push($('g'+(i+1)));
+  var tracce=ic.map(function(g){return g.querySelectorAll('.d')});
+  var pt=ic[5].querySelectorAll('.pt'),pt2=ic[0].querySelectorAll('.pt2');
+  function onda(y,ph){
+    var d='M140 '+y.toFixed(1),x;
+    for(x=140;x<=360;x+=10)d+=' L'+x+' '+(y+Math.sin(x*.045+ph)*3.2).toFixed(1);
+    return d+' V360 H140 Z';
+  }
+  function disegna(p){
+    var qui=Math.min(Math.floor(p),F-1),k,j;
+    /* icona del passaggio: si traccia, resta, poi sfuma */
+    for(k=0;k<F;k++){
+      var t=p-k,vis=e(t/.18)*(k<F-1?1-e((t-.86)/.12):1);
+      ic[k].style.opacity=vis.toFixed(3);
+      for(j=0;j<tracce[k].length;j++)tracce[k][j].style.strokeDashoffset=(1-c((t-.03*j)/.42)).toFixed(3);
+    }
+    for(j=0;j<pt2.length;j++)pt2[j].style.opacity=c((p-.45-j*.05)/.08);
+    for(j=0;j<pt.length;j++)pt[j].style.opacity=c((p-5.2-j*.022)/.06);
+    /* il bicchiere si riempie nella seconda meta' di ogni passaggio */
+    var lvl=0;for(k=0;k<F;k++)lvl+=e((p-k-.35)/.5)/F;
+    $('liquido').setAttribute('d',onda(338-86*lvl,p*7));
+    /* guarnizione e scintille alla fine */
+    var g=e((p-5.45)/.25);
+    $('agrume').setAttribute('transform','translate(340 246) scale('+(g*1).toFixed(3)+')');
+    $('agrume').style.opacity=g;
+    [['s1',112,292],['s2',392,304],['s3',386,214]].forEach(function(a,n){
+      var v=e((p-5.65-n*.08)/.2);
+      $(a[0]).setAttribute('transform','translate('+a[1]+' '+a[2]+') scale('+v.toFixed(3)+')');
+      $(a[0]).style.opacity=v;
+    });
+    return qui;
+  }
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){disegna(5.95);return}
+  s.classList.add('on');
+  var li=s.querySelectorAll('.fasi li'),pin=s.querySelector('.pin'),tick=false;
+  function segna(){
+    tick=false;
+    var top=parseFloat(getComputedStyle(pin).top)||0,
+        p=c((top-s.getBoundingClientRect().top)/(s.offsetHeight-pin.offsetHeight))*F,
+        qui=disegna(p),i;
+    for(i=0;i<F;i++)li[i].classList.toggle('qui',i===qui);
+  }
+  function chiedi(){if(!tick){tick=true;requestAnimationFrame(segna)}}
+  addEventListener('scroll',chiedi,{passive:true});addEventListener('resize',chiedi);
+  segna();window.__disegna=segna;
+})();
+</script>
+<script id="passi-js">
+(function(){
+  var s=document.querySelector('.scena.on');
+  if(!s)return;
+  var pin=s.querySelector('.pin'),ol=s.querySelector('.fasi'),li=ol.children,F=li.length,prima=-1,tick=false;
+  var punti=document.createElement('div');punti.className='punti';
+  var ora=document.createElement('p');ora.className='ora';ora.setAttribute('aria-hidden','true');
+  var invito=document.createElement('p');invito.className='invito';invito.textContent='Scorrete per vedere il passaggio successivo \u2193';
+  function inizio(){return s.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(pin).top)||0)}
+  function vai(i){scrollTo({top:inizio()+(i+.62)/F*(s.offsetHeight-pin.offsetHeight),behavior:'smooth'})}
+  [].forEach.call(li,function(x,i){
+    var b=document.createElement('button');b.type='button';b.textContent=i+1;
+    b.setAttribute('aria-label',x.querySelector('strong').textContent);
+    b.addEventListener('click',function(){vai(i)});x.addEventListener('click',function(){vai(i)});punti.appendChild(b);
+  });
+  ol.parentNode.insertBefore(punti,ol);ol.parentNode.appendChild(invito);
+  s.querySelector('.tela').insertBefore(ora,s.querySelector('.scena-svg'));
+  function segna(){
+    tick=false;
+    var p=Math.min(Math.max((scrollY-inizio())/(s.offsetHeight-pin.offsetHeight),0),1)*F,qui=Math.min(Math.floor(p),F-1),i;
+    s.classList.toggle('avviata',qui>0);
+    for(i=0;i<F;i++){
+      li[i].style.setProperty('--q',Math.min(Math.max(p-i,0),1).toFixed(3));
+      li[i].classList.toggle('fatto',i<qui);
+      punti.children[i].classList.toggle('qui',i===qui);punti.children[i].classList.toggle('fatto',i<qui);
+    }
+    if(qui!==prima){
+      ora.innerHTML='<b>Passaggio '+(qui+1)+' di '+F+'</b>'+li[qui].querySelector('strong').textContent;
+      if(prima>-1){s.classList.remove('cambio');void s.offsetWidth;s.classList.add('cambio')}
+      prima=qui;
+    }
+  }
+  function chiedi(){if(!tick){tick=true;requestAnimationFrame(segna)}}
+  addEventListener('scroll',chiedi,{passive:true});addEventListener('resize',chiedi);
+  segna();window.__segna=segna;
 })();
 </script>
 </body>
