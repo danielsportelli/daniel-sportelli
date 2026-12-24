@@ -17,5 +17,7 @@ Sostituisce antracite `#1F1F1F`, ambra `#C58A2A`, Manrope e Poppins.
 - **Segni:** onda arancione in fondo a immagini e sezioni; disegni al tratto riempiti di arancio.
 - **Da evitare:** altri colori, verde con rosso e oro, testo arancio su panna.
 
+- **Fatture e documenti:** `ds-fatture.png` (riquadro) o `ds-fatture-trasparente.png` (solo DS, per carta bianca).
+
 File: `brand-identity-daniel-sportelli.pdf` (scheda), `logo-chiaro.png` (su scuro), `logo-scuro.png` (su chiaro), `coppa.svg`, `icona-1024.png` (profili).
 Icone del sito nella radice: `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`.
