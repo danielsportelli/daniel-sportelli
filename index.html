@@ -141,10 +141,12 @@ a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offs
 .chi .foto2{width:100%;height:clamp(15rem,48vw,34rem);object-fit:cover;object-position:62% 50%}
 .tinta{background:#1B6D77;isolation:isolate}.tinta img{mix-blend-mode:luminosity}
 .chi .in{max-width:82rem;margin:0 auto;padding:4.5rem var(--lato) 5rem}
-.chi h2{font-size:clamp(2.4rem,5vw,4rem);color:var(--arancio)}
-.posti{margin-top:1.6rem;font:400 clamp(1.75rem,5.4vw,4.2rem)/1.22 var(--titolo)}
-.posti span{white-space:nowrap}
-.posti em{font-style:normal;color:var(--arancio)}
+.chi h2{font-size:clamp(3.2rem,9vw,7.2rem);color:var(--arancio)}
+.posti{display:grid;gap:2.2rem;margin-top:2.4rem}
+.posti h3{font:400 1.1rem/1.4 "Albert Sans",sans-serif;color:#C9CFC8}
+.posti ul{list-style:none;margin:.5rem 0 0;padding:0}
+.posti li{padding:.62rem 0;border-top:1px solid rgba(255,244,223,.2);font-weight:700;font-size:clamp(1.3rem,2.1vw,1.7rem);line-height:1.25}
+@media(min-width:50rem){.posti{grid-template-columns:1fr 1fr;gap:3rem;max-width:62rem;margin-top:3rem}}
 .note{display:grid;gap:1.6rem;margin-top:2.6rem;max-width:62rem}
 .note p{max-width:29rem;font-size:1.1rem}
 @media(min-width:50rem){.note{grid-template-columns:1fr 1fr;gap:3rem}}
@@ -281,7 +283,20 @@ footer a,footer button{padding:.35rem 0}
 <section class="dopo chi" id="chi">
   <div class="in">
     <h2>Dove ho lavorato</h2>
-    <p class="posti"><span>Saint-Moritz<em>,</em></span> <span>Monte-Carlo<em>,</em></span> <span>Porto Cervo<em>,</em></span> <span>Taormina<em>,</em></span> <span>Costiera Amalfitana<em>,</em></span> <span>Festival di Sanremo<em>,</em></span> <span>Pitti Uomo<em>,</em></span> <span>Arena di Verona<em>.</em></span></p>
+    <div class="posti">
+      <div><h3>Località</h3><ul>
+        <li>Saint-Moritz</li>
+        <li>Monte-Carlo</li>
+        <li>Porto Cervo</li>
+        <li>Taormina</li>
+        <li>Costiera Amalfitana</li>
+      </ul></div>
+      <div><h3>Eventi</h3><ul>
+        <li>Festival di Sanremo</li>
+        <li>Pitti Uomo</li>
+        <li>Arena di Verona</li>
+      </ul></div>
+    </div>
     <div class="note">
       <p>Come barman, in Italia e all'estero.</p>
       <p>Oggi sono anche docente nei corsi diurni e serali in collaborazione con il gruppo ABF (ABF Treviglio), ente accreditato dalla Regione Lombardia.</p>
