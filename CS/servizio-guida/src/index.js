@@ -24,24 +24,39 @@ const num = (v, min, max, def) => { const n = Math.round(Number(v)); return Numb
 const euro = (n) => new Intl.NumberFormat('it-IT', { useGrouping: 'always' }).format(n) + ' €';
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+// ---------- grafica dell'email (stessa del sito: petrolio, panna, arancio) ----------
+// Solo tabelle e stili in linea: e cio che Gmail e Outlook leggono. Il carattere Shrikhand si vede dove la posta accetta i caratteri web (per esempio iPhone), altrove c'e Georgia.
+const TITOLO = "font-family:Shrikhand,Georgia,'Times New Roman',serif;font-weight:700;font-style:italic;";
+const TESTO = "font-family:'Albert Sans',Arial,Helvetica,sans-serif;";
+function cornice(servizio, titolo, anteprima, corpo, piede) {
+  return '<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>' + titolo + '</title>'
+    + '<style>@font-face{font-family:Shrikhand;font-weight:700;font-style:italic;src:url(https://danielsportelli.it/font/shrikhand.woff2) format("woff2")}@font-face{font-family:"Albert Sans";font-weight:400 700;src:url(https://danielsportelli.it/font/albert-sans.woff2) format("woff2")}</style></head>'
+    + '<body style="margin:0;padding:0;background:#FFF4DF;">'
+    + '<div style="display:none;max-height:0;overflow:hidden;">' + anteprima + '</div>'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF4DF;"><tr><td align="center" style="padding:0 0 28px;">'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">'
+    + '<tr><td bgcolor="#0A2428" style="background:#0A2428;padding:26px 24px 30px;border-bottom:8px solid #FF8A1E;"><div style="' + TESTO + 'font-size:14px;line-height:1.3;color:#C9D6D2;">Daniel Sportelli</div><div style="' + TITOLO + 'font-size:20px;line-height:1.3;color:#FFF4DF;">' + servizio + '</div><div style="' + TITOLO + 'font-size:36px;line-height:1.08;color:#FF8A1E;padding-top:20px;">' + titolo + '</div></td></tr>'
+    + '<tr><td style="padding:26px 24px 0;' + TESTO + 'font-size:16px;line-height:1.6;color:#0A2428;">' + corpo + '</td></tr>'
+    + '<tr><td style="padding:22px 24px 0;' + TESTO + 'font-size:13px;line-height:1.5;color:#46605F;">' + piede + '</td></tr>'
+    + '</table></td></tr></table></body></html>';
+}
+const pulsante = (testo, url) => '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0;"><tr><td bgcolor="#FF8A1E" style="background:#FF8A1E;border-radius:999px;"><a href="' + url + '" style="display:inline-block;padding:15px 28px;' + TESTO + 'font-weight:700;font-size:17px;line-height:1.2;color:#0A2428;text-decoration:none;">' + testo + '</a></td></tr></table>';
+const rigaDati = (a, b) => '<tr><td style="padding:10px 14px 10px 0;border-bottom:1px solid #D9D5C1;' + TESTO + 'font-size:15px;line-height:1.4;color:#46605F;vertical-align:top;">' + a + '</td><td align="right" style="padding:10px 0;border-bottom:1px solid #D9D5C1;' + TESTO + 'font-size:16px;line-height:1.4;font-weight:700;color:#0A2428;text-align:right;vertical-align:top;">' + b + '</td></tr>';
+const totale = (etichetta, cifra) => '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:14px 0 6px;"><tr><td style="' + TESTO + 'font-size:15px;font-weight:700;color:#0A2428;">' + etichetta + '</td><td align="right" style="' + TITOLO + 'font-size:34px;line-height:1.1;color:#0E444B;text-align:right;white-space:nowrap;">' + cifra + '</td></tr></table>';
+
 function emailHtml(d) {
-  const riga = (a, b) => '<tr><td style="padding:9px 0;border-bottom:1px dashed #cfc9bb;font-size:15px;">' + a + '</td><td style="padding:9px 0;border-bottom:1px dashed #cfc9bb;font-size:15px;text-align:right;font-weight:600;">' + b + '</td></tr>';
-  return '<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1F1F1F;max-width:520px;margin:0 auto;padding:8px;">'
-    + '<p>Grazie per l\'interesse. Ecco la mini guida e, qui sotto, lo scontrino con i numeri che avete inserito.</p>'
-    + '<table role="presentation" style="width:100%;border-collapse:collapse;background:#FBF8F1;padding:18px;margin:18px 0;"><tr><td style="padding:18px;">'
-    + '<div style="text-align:center;font-weight:800;font-size:18px;padding-bottom:10px;border-bottom:2px dashed #cfc9bb;">Cocktail System</div>'
-    + '<table role="presentation" style="width:100%;border-collapse:collapse;">'
-    + riga('Cocktail al giorno', d.cocktail) + riga('Giorni al mese', d.giorni) + riga('Prezzo medio', euro(d.prezzo)) + riga('Al mese', euro(d.mese))
-    + '</table>'
-    + '<table role="presentation" style="width:100%;border-collapse:collapse;margin-top:12px;"><tr><td style="font-weight:600;font-size:14px;">Totale in 12 mesi</td><td style="text-align:right;font-weight:800;font-size:28px;">' + euro(d.anno) + '</td></tr></table>'
-    + '<div style="font-size:12px;color:#55524A;text-align:center;margin-top:14px;">Stima sul fatturato, non sul margine.<br>È uno scenario, non una promessa di risultato.</div>'
-    + '</td></tr></table>'
-    + '<p>Nella guida spiego come calcolare il potenziale della vostra struttura, perché assumere un bartender non è la strada giusta con questi volumi e cosa serve per partire.</p>'
-    + '<p style="margin:22px 0;"><a href="' + GUIDA_WEB + '" style="display:inline-block;background:#C58A2A;color:#1F1F1F;font-weight:700;font-size:17px;text-decoration:none;padding:15px 26px;">Leggete la guida</a></p>'
-    + '<p style="font-size:14px;color:#55524A;">Si legge bene dal telefono e dal computer.</p>'
-    + '<p>Se la vostra struttura è nel profilo giusto, il passo successivo è una call conoscitiva di 30 minuti, senza impegno: <a href="' + CALL_URL + '" style="color:#8F6016;">prenotate qui</a>.</p>'
-    + '<p style="margin-top:24px;">Daniel Sportelli<br><a href="mailto:info@danielsportelli.it" style="color:#1F1F1F;">info@danielsportelli.it</a></p>'
-    + '</div>';
+  return cornice('Cocktail System', 'Il fatturato che manca.', 'La mini guida e lo scontrino con i vostri numeri.',
+    '<p style="margin:0 0 18px;">Grazie per l\'interesse. Ecco la mini guida e, qui sotto, lo scontrino con i numeri che avete inserito.</p>'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;border-top:3px dashed #0E444B;border-bottom:3px dashed #0E444B;padding:18px 20px;">'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
+    + rigaDati('Cocktail al giorno', d.cocktail) + rigaDati('Giorni al mese', d.giorni) + rigaDati('Prezzo medio', euro(d.prezzo)) + rigaDati('Al mese', euro(d.mese)) + '</table>'
+    + totale('Totale in<br>12 mesi', euro(d.anno))
+    + '<div style="' + TESTO + 'font-size:13px;line-height:1.5;color:#46605F;padding-top:8px;">Stima sul fatturato, non sul margine.<br>È uno scenario, non una promessa di risultato.</div></td></tr></table>'
+    + '<p style="margin:20px 0 0;">Nella guida spiego come calcolare il potenziale della vostra struttura, perché assumere un bartender non è la strada giusta con questi volumi e cosa serve per partire.</p>'
+    + pulsante('Leggete la guida', GUIDA_WEB)
+    + '<p style="margin:0 0 20px;">Se la vostra struttura è nel profilo giusto, il passo successivo è una call conoscitiva di 30 minuti, senza impegno: <a href="' + CALL_URL + '" style="color:#0E444B;font-weight:700;">prenotate qui</a>.</p>'
+    + '<p style="margin:0;"><b>Daniel Sportelli</b><br><a href="mailto:info@danielsportelli.it" style="color:#0E444B;">info@danielsportelli.it</a></p>',
+    'Avete ricevuto questa email perché avete chiesto la mini guida su <a href="https://danielsportelli.it/CS/" style="color:#46605F;">danielsportelli.it/CS</a>. Se non siete stati voi, potete ignorarla.');
 }
 function emailTesto(d) {
   return 'Grazie per l\'interesse. Ecco la mini guida e, qui sotto, lo scontrino con i numeri che avete inserito.\n\nCocktail al giorno: ' + d.cocktail + '\nGiorni al mese: ' + d.giorni + '\nPrezzo medio: ' + euro(d.prezzo) + '\nAl mese: ' + euro(d.mese) + '\nTotale in 12 mesi: ' + euro(d.anno)

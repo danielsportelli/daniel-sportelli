@@ -20,20 +20,41 @@ const pulisci = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f]+
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const PAGINA = 'https://danielsportelli.it/CC/';
 
+// ---------- grafica dell'email (stessa del sito: petrolio, panna, arancio) ----------
+// Solo tabelle e stili in linea: e cio che Gmail e Outlook leggono. Il carattere Shrikhand si vede dove la posta accetta i caratteri web (per esempio iPhone), altrove c'e Georgia.
+const TITOLO = "font-family:Shrikhand,Georgia,'Times New Roman',serif;font-weight:700;font-style:italic;";
+const TESTO = "font-family:'Albert Sans',Arial,Helvetica,sans-serif;";
+function cornice(servizio, titolo, anteprima, corpo, piede) {
+  return '<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light"><title>' + titolo + '</title>'
+    + '<style>@font-face{font-family:Shrikhand;font-weight:700;font-style:italic;src:url(https://danielsportelli.it/font/shrikhand.woff2) format("woff2")}@font-face{font-family:"Albert Sans";font-weight:400 700;src:url(https://danielsportelli.it/font/albert-sans.woff2) format("woff2")}</style></head>'
+    + '<body style="margin:0;padding:0;background:#FFF4DF;">'
+    + '<div style="display:none;max-height:0;overflow:hidden;">' + anteprima + '</div>'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFF4DF;"><tr><td align="center" style="padding:0 0 28px;">'
+    + '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;">'
+    + '<tr><td bgcolor="#0A2428" style="background:#0A2428;padding:26px 24px 30px;border-bottom:8px solid #FF8A1E;"><div style="' + TESTO + 'font-size:14px;line-height:1.3;color:#C9D6D2;">Daniel Sportelli</div><div style="' + TITOLO + 'font-size:20px;line-height:1.3;color:#FFF4DF;">' + servizio + '</div><div style="' + TITOLO + 'font-size:36px;line-height:1.08;color:#FF8A1E;padding-top:20px;">' + titolo + '</div></td></tr>'
+    + '<tr><td style="padding:26px 24px 0;' + TESTO + 'font-size:16px;line-height:1.6;color:#0A2428;">' + corpo + '</td></tr>'
+    + '<tr><td style="padding:22px 24px 0;' + TESTO + 'font-size:13px;line-height:1.5;color:#46605F;">' + piede + '</td></tr>'
+    + '</table></td></tr></table></body></html>';
+}
+const pulsante = (testo, url) => '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:22px 0;"><tr><td bgcolor="#FF8A1E" style="background:#FF8A1E;border-radius:999px;"><a href="' + url + '" style="display:inline-block;padding:15px 28px;' + TESTO + 'font-weight:700;font-size:17px;line-height:1.2;color:#0A2428;text-decoration:none;">' + testo + '</a></td></tr></table>';
+const rigaDati = (a, b) => '<tr><td style="padding:10px 14px 10px 0;border-bottom:1px solid #D9D5C1;' + TESTO + 'font-size:15px;line-height:1.4;color:#46605F;vertical-align:top;">' + a + '</td><td align="right" style="padding:10px 0;border-bottom:1px solid #D9D5C1;' + TESTO + 'font-size:16px;line-height:1.4;font-weight:700;color:#0A2428;text-align:right;vertical-align:top;">' + b + '</td></tr>';
+const totale = (etichetta, cifra) => '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:14px 0 6px;"><tr><td style="' + TESTO + 'font-size:15px;font-weight:700;color:#0A2428;">' + etichetta + '</td><td align="right" style="' + TITOLO + 'font-size:34px;line-height:1.1;color:#0E444B;text-align:right;white-space:nowrap;">' + cifra + '</td></tr></table>';
+
 // Email di conferma: dice chi scrive, di quale servizio si tratta e riepiloga la richiesta (le righe vuote non compaiono).
 function emailConferma(d) {
   const righe = [['Data dell\'evento', d.data], ['Ospiti', d.ospiti], ['Luogo', d.nazione], ['Formula scelta', d.preventivo], ['Extra', d.extra], ['Note', d.note]].filter((r) => r[1]);
   const saluto = d.nome ? 'Ciao ' + esc(d.nome) + ',' : 'Ciao,';
-  const tabella = righe.length
-    ? '<table role="presentation" style="width:100%;border-collapse:collapse;margin:8px 0 18px;">' + righe.map((r) => '<tr><td style="padding:8px 12px 8px 0;border-bottom:1px solid #e2e8f0;font-size:14px;color:#64748b;vertical-align:top;white-space:nowrap;">' + r[0] + '</td><td style="padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:15px;color:#1e293b;">' + esc(r[1]) + '</td></tr>').join('') + '</table>'
-    : '';
-  const html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#1e293b;max-width:540px;">'
-    + '<p>' + saluto + '</p>'
-    + '<p>grazie per la tua richiesta a <b>Cocktail Catering</b>, il servizio di open bar professionale per eventi aziendali.</p>'
-    + (righe.length ? '<p>Ecco il riepilogo di quello che ci hai inviato:</p>' + tabella : '')
-    + '<p>Ti rispondiamo <b>il prima possibile</b> a questo indirizzo email, con il preventivo e i prossimi passi.</p>'
-    + '<p style="margin-top:24px;">A presto,<br>Daniel Sportelli<br>Cocktail Catering<br><a href="mailto:info@danielsportelli.it" style="color:#1e293b;">info@danielsportelli.it</a></p>'
-    + '<p style="margin-top:28px;font-size:12px;color:#94a3b8;line-height:1.5;">Hai ricevuto questa email perché hai compilato il modulo su <a href="' + PAGINA + '" style="color:#94a3b8;">danielsportelli.it/CC</a>. Se non sei stato tu, puoi ignorarla.</p></div>';
+  // La pagina manda "Open Bar Professionale · 80 ospiti — 3.300 €": la cifra va in grande, il resto e gia nelle altre righe.
+  const taglio = d.preventivo.lastIndexOf(' — ');
+  const formula = taglio > 0 ? d.preventivo.slice(0, taglio).split(' · ')[0] : d.preventivo, cifra = taglio > 0 ? d.preventivo.slice(taglio + 3) : '';
+  const righeHtml = righe.map((r) => rigaDati(r[0], esc(r[0] === 'Formula scelta' ? formula : r[1]))).join('');
+  const html = cornice('Cocktail Catering', 'Richiesta ricevuta.', 'Il riepilogo del tuo evento e del preventivo stimato.',
+    '<p style="margin:0 0 14px;">' + saluto + '</p>'
+    + '<p style="margin:0 0 14px;">grazie per la tua richiesta a <b>Cocktail Catering</b>, il servizio di open bar professionale per eventi aziendali.</p>'
+    + (righe.length ? '<p style="margin:0 0 6px;">Ecco il riepilogo di quello che ci hai inviato:</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + righeHtml + '</table>' + (cifra ? totale('Preventivo stimato', esc(cifra)) : '') : '')
+    + '<p style="margin:22px 0 14px;">Ti rispondiamo <b>il prima possibile</b> a questo indirizzo email, con il preventivo e i prossimi passi.</p>'
+    + '<p style="margin:0;">A presto,<br><b>Daniel Sportelli</b><br><a href="mailto:info@danielsportelli.it" style="color:#0E444B;">info@danielsportelli.it</a></p>',
+    'Hai ricevuto questa email perché hai compilato il modulo su <a href="' + PAGINA + '" style="color:#46605F;">danielsportelli.it/CC</a>. Se non sei stato tu, puoi ignorarla.');
   const testo = saluto + '\n\ngrazie per la tua richiesta a Cocktail Catering, il servizio di open bar professionale per eventi aziendali.\n\n'
     + (righe.length ? 'Ecco il riepilogo di quello che ci hai inviato:\n' + righe.map((r) => '- ' + r[0] + ': ' + r[1]).join('\n') + '\n\n' : '')
     + 'Ti rispondiamo il prima possibile a questo indirizzo email, con il preventivo e i prossimi passi.\n\nA presto,\nDaniel Sportelli\nCocktail Catering\ninfo@danielsportelli.it\n\n'
